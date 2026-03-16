@@ -1,0 +1,56 @@
+{
+  "name": "create-ai-agent",
+  "version": "0.1.0",
+  "description": "Scaffold production-ready AI agent workspaces — SOUL.md, AGENTS.md, memory structure, heartbeat config, and more",
+  "keywords": [
+    "ai",
+    "agent",
+    "scaffold",
+    "workspace",
+    "openclaw",
+    "claude",
+    "cursor",
+    "llm"
+  ],
+  "author": "Wisp",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-ai-agent": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "fs-extra": "^11.3.4",
+    "handlebars": "^4.7.8",
+    "inquirer": "^13.3.2",
+    "ora": "^9.3.0",
+    "simple-git": "^3.33.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/handlebars": "^4.0.40",
+    "@types/inquirer": "^9.0.9",
+    "@types/node": "^25.5.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  }
+}
