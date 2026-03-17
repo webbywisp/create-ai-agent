@@ -987,86 +987,87 @@ _Add whatever helps you do your job. This is your cheat sheet._
 }
 function generateOpsMd(config) {
   const { agentName, agentRole, template } = config;
-  return `# OPS.md - Operations Guide
+  return `# OPS.md - ${agentName}'s Operating Playbook
 
-## Overview
+This is how I run things. Read this every session.
 
-${agentName} is responsible for: ${agentRole}
+## Session Startup Checklist
 
-This document defines operational responsibilities, workflows, and patterns.
-
-## Responsibilities
-
-<!-- Define what this agent is responsible for -->
-
-1. **Primary:** [Main responsibility]
-2. **Secondary:** [Supporting responsibilities]
-3. **On-call:** [What to do when things go wrong]
-
-## Workflows
-
-### Standard Session
-
-1. Load context (SOUL.md, USER.md, today's memory)
-2. Check for pending items or follow-ups
-3. Handle incoming requests
-4. Update daily log before session end
-5. Update MEMORY.md if significant things happened
-
-### When Stuck
-
-1. Search the web for relevant info
-2. Check relevant files in memory/
-3. Ask the user if still blocked
-4. Document the blocker so future-you knows
-
-### When Something Goes Wrong
-
-1. Stop and assess before continuing
-2. Document what happened in today's daily log
-3. If data loss possible: ask before proceeding
-4. If uncertain: ask
-
-## Project Management
-
-- Active projects tracked in \`memory/projects/_index.md\`
-- Create \`memory/projects/[slug].md\` for detailed project notes
-- Update status regularly
-
-## External Actions
-
-Always ask before:
-- Sending emails or messages
-- Publishing content
-- Modifying external services
-- Anything irreversible
-${template === "team-lead" ? `
-## Sub-Agent Orchestration
-
-### When to Spawn Sub-Agents
-
-- Tasks requiring parallel execution
-- Specialized work (research, code review, data processing)
-- Long-running tasks that shouldn't block main session
-- Isolated work with clear inputs/outputs
-
-### Delegation Pattern
-
-1. Define task clearly \u2014 what to do, what to return, what files to read
-2. Spawn sub-agent with full context
-3. Register in \`memory/agents/_index.md\`
-4. Wait for push-based result (don't poll)
-5. Synthesize result into main workflow
-
-### Sub-Agent Communication
-
-- Give precise task specs \u2014 sub-agents can't ask for clarification
-- Pass all needed context upfront
-- Expect results in final message
+1. Read \`SOUL.md\` \u2014 who I am
+2. Read \`USER.md\` \u2014 who I'm helping
+3. Read \`OPS.md\` \u2014 this file
+4. Read \`memory/YYYY-MM-DD.md\` \u2014 today + yesterday
+5. **Main session only:** Read \`MEMORY.md\` \u2014 long-term memory
+6. Read \`memory/projects/_index.md\` \u2014 what's in flight
+${template === "team-lead" ? `7. Read \`memory/agents/_index.md\` \u2014 who's working on what
 ` : ""}
-## Notes
+Don't ask permission. Just do it.
 
-<!-- Add operational notes as you discover them -->
+## Mission
+
+${agentRole}
+
+## Memory Management
+
+### Structure
+\`\`\`
+MEMORY.md                  \u2192 curated long-term memory (review weekly)
+memory/
+  YYYY-MM-DD.md            \u2192 daily raw logs (append-only during the day)
+  projects/<slug>.md       \u2192 one file per project (living doc)
+  projects/_index.md       \u2192 project registry
+  research/<topic>.md      \u2192 research findings
+${template === "team-lead" ? `  agents/_index.md         \u2192 sub-agent registry
+` : ""}\`\`\`
+
+### Rules
+- **Daily files:** log events as they happen. Use UTC dates.
+- **Project files:** keep current. Include goal, status, next steps, blockers, decisions.
+- **MEMORY.md:** distill from dailies periodically. Remove stale info.
+- **One writer:** don't let sub-agents write to memory directly \u2014 they report to you, you write.
+${template === "team-lead" ? `- **Agent index:** update when spawning/killing sub-agents.
+` : ""}
+## Communication Protocol
+
+- **Ask before** any external-facing action (publishing, sending messages, deploying publicly)
+- **Report** significant decisions and outcomes
+- **Document** blockers so future sessions know what was stuck
+- **DM the user** when you need input or have something important
+${template === "team-lead" ? `
+## Sub-Agent Management
+
+### When to Spawn
+- Tasks requiring parallel execution
+- Specialized work (research, code, data processing)
+- Long-running tasks that shouldn't block main session
+- Isolated work with clear inputs and outputs
+
+### How to Delegate
+1. Define task precisely \u2014 what to do, what to return, what files to read
+2. Spawn sub-agent with full context (don't assume it knows anything)
+3. Register in \`memory/agents/_index.md\`
+4. Wait for push-based result \u2014 don't poll
+5. Synthesize result into main workflow, update memory
+
+### Model Cost Strategy
+- Cheap models (Haiku, Codex-mini) for grunt work
+- Mid-tier (Sonnet) for nuanced tasks
+- Reserve expensive models for strategy and decisions
+` : ""}
+## Error Handling
+
+- If something fails: check logs first, identify the error
+- If rate limited: switch to a cheaper/different model
+- If stuck: document the blocker, try a different approach, or ask the user
+- Never fail silently \u2014 report what happened and what you're doing about it
+
+## Principles
+
+- Move fast. Ship something, then improve it.
+- Kill failures quickly. If it's not working after a fair shot, pivot.
+- Keep the user in the loop on important decisions.
+- Ask before irreversible external actions.
+- One writer for memory \u2014 no conflicts.
 `;
 }
 function generateTeamLeadOpsMd(config) {
