@@ -3,7 +3,7 @@
 > Scaffold production-ready AI agent workspaces in seconds.
 
 ```bash
-npx create-ai-agent my-workspace
+npx @webbywisp/create-ai-agent my-workspace
 ```
 
 ## What it does
@@ -14,16 +14,16 @@ Generates a complete, structured workspace for your AI agent — SOUL.md, AGENTS
 
 ```bash
 # Interactive wizard (recommended)
-npx create-ai-agent my-workspace
+npx @webbywisp/create-ai-agent my-workspace
 
 # Non-interactive with defaults
-npx create-ai-agent my-workspace --yes
+npx @webbywisp/create-ai-agent my-workspace --yes
 
 # Dry run — preview without writing
-npx create-ai-agent my-workspace --dry-run
+npx @webbywisp/create-ai-agent my-workspace --dry-run
 
 # Specific template + platform
-npx create-ai-agent my-workspace --template solo --platform openclaw
+npx @webbywisp/create-ai-agent my-workspace --template solo --platform openclaw
 ```
 
 ## Commands
@@ -121,7 +121,7 @@ $ create-ai-agent validate
 ## Interactive Flow
 
 ```
-$ npx create-ai-agent my-agent
+$ npx @webbywisp/create-ai-agent my-agent
 
 🔨 Agent Forge — scaffolding your AI workspace
 

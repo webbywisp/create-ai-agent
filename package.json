@@ -1,5 +1,5 @@
 {
-  "name": "create-ai-agent",
+  "name": "@webbywisp/create-ai-agent",
   "version": "0.1.0",
   "description": "Scaffold production-ready AI agent workspaces — SOUL.md, AGENTS.md, memory structure, heartbeat config, and more",
   "keywords": [
@@ -16,7 +16,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "create-ai-agent": "./dist/cli.js"
+    "create-ai-agent": "dist/cli.js"
   },
   "main": "./dist/cli.js",
   "files": [
