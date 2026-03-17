@@ -147,6 +147,47 @@ $ npx @webbywisp/create-ai-agent my-agent
    15 files created
 ```
 
+## Why? The Problem We're Solving
+
+Running AI agents in production requires **structural thinking**. You need:
+
+- **Consistent personality** (SOUL.md) — so your agent acts predictably
+- **Clear responsibilities** (AGENTS.md, OPS.md) — so tasks don't get dropped or duplicated
+- **Long-term memory** (MEMORY.md + daily logs) — so context survives session restarts
+- **Operational knowledge** (TOOLS.md, HEARTBEAT.md) — environment-specific config and periodic tasks
+- **User context** (USER.md) — who you're serving and what they value
+
+Without scaffolding, you end up with:
+- **Inconsistent behavior** — agent personality drifts across sessions
+- **Lost context** — important decisions fade between restarts
+- **Fragmented operations** — tasks slip through the cracks, configs are scattered
+- **Difficult onboarding** — new team members don't understand the agent's structure
+
+`create-ai-agent` bootstraps the full stack in seconds. Pick your template (solo, team-lead, sub-agent, or minimal), choose your platform (OpenClaw, Claude Code, Cursor, or generic), and you get a production-ready foundation.
+
+Think of it as scaffolding for AI organizations — not boilerplate, but **structural patterns that compound over time**.
+
+## Setup for CI/CD Publishing
+
+To publish to npm automatically when you push a version tag:
+
+1. **Create the NPM token:**
+   - Visit [npmjs.com/settings/~/tokens](https://www.npmjs.com/settings/~/tokens)
+   - Create a new token with **Automation** scope (allows CI publishing without OTP)
+
+2. **Store it in GitHub:**
+   - Go to your repo → **Settings** → **Secrets and variables** → **Actions**
+   - Click **New repository secret**
+   - Name: `NPM_TOKEN`
+   - Paste your automation token
+
+3. **Trigger a publish:**
+   ```bash
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+   The workflow automatically runs and publishes your package.
+
 ## License
 
 MIT
